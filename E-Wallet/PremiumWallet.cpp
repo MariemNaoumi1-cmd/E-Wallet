@@ -46,3 +46,8 @@ void PremiumWallet::utuliserCashback()
 PremiumWallet::~PremiumWallet()
 {
 }
+void PremiumWallet::utiliserCashback()
+{
+    solde += cashbackCumule;
+    cashbackCumule = 0;
+}

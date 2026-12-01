@@ -2,7 +2,7 @@
 #include "StandardWallet.h"
 class PremiumWallet : virtual public StandardWallet
 {
-private:
+protected:
 	double cashbackCumule;
 public:
 	PremiumWallet(string, double, string);
@@ -11,6 +11,7 @@ public:
 	bool payer(double)override;
 	bool payer(double, string) override;
 	void utuliserCashback();
+	void utiliserCashback();
 	~PremiumWallet();
 };
 

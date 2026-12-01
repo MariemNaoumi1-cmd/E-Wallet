@@ -5,7 +5,6 @@ class Wallet {
 private:
 	const int Id ;
 	string titulaire;
-	double solde;
 	const char devise;
 	static int nbWallets;
 public:
@@ -14,9 +13,12 @@ public:
 	bool retirer(double x);
 	virtual void afficher() const=0;
 	virtual float calculerFrais(double) const =0;
+	virtual void afficherType() const = 0;
+	static int consulterNbWallets();
 	double consulerSolde() const;
 	~Wallet();
-
+protected:
+	double solde;
 
 
 };

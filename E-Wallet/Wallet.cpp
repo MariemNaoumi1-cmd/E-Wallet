@@ -47,3 +47,7 @@ Wallet::~Wallet()
 {
 
 }
+int Wallet::consulterNbWallets()
+{
+	return nbWallets;
+}

@@ -2,10 +2,62 @@
 //
 
 #include <iostream>
+#include "Wallet.h"
+#include "StandardWallet.h"
+#include "PremiumWallet.h"
+#include "BusinessWallet.h"
+#include "PremiumBusinessWallet.h"
+
+using namespace std;
 
 int main()
 {
-    std::cout << "Hello World!\n";
+
+    StandardWallet s("Ahmed", 1000, "MAD");
+    PremiumWallet p("Sara", 2000, "MAD");
+
+
+    BusinessWallet* b = new BusinessWallet(
+        "Ali", 3000, "MAD", "Entreprise A");
+
+    PremiumBusinessWallet* pb = new PremiumBusinessWallet(
+        "Salma", 5000, "MAD", "Entreprise B");
+
+   
+    s.deposer(500);
+    s.retirer(200);
+
+    s.payer(100);
+    p.payer(200, "Mohamed");
+
+    s.transferer(300, p);
+
+    b->payerFacture(400, "Fournisseur A");
+    pb->payerFacture(500, "Fournisseur B");
+
+    p.utiliserCashback();
+    pb->utiliserCashback();
+
+    
+    Wallet* tab[4] = { &s, &p, b, pb };
+
+    for (int i = 0; i < 4; i++)
+    {
+        tab[i]->afficherType();
+        tab[i]->afficher();
+
+        cout << "-------------------" << endl;
+    }
+
+    
+    cout << "Nombre total : "
+        << Wallet::consulterNbWallets() << endl;
+
+ 
+    delete b;
+    delete pb;
+
+    return 0;
 }
 
 // Exécuter le programme : Ctrl+F5 ou menu Déboguer > Exécuter sans débogage

@@ -2,7 +2,7 @@
 #include "StandardWallet.h"
 class  BusinessWallet : virtual public StandardWallet
 {
-private:
+protected:
 	string nomEbtreprise;
 	int nbTransactionsPro;
 public:
@@ -11,5 +11,6 @@ public:
 	float calculerFrais(double) const override;
 	bool payerFactur(double, string);
 	void afficher() const override;
+	void payerFacture(double montant, string fournisseur);
 	~BusinessWallet();
 };

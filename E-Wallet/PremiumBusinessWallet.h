@@ -7,5 +7,7 @@ public:
 	void afficher()const override;
 	void afficherType()const override;
 	float calculerFrais(double)const override;
+	void afficher() const override;
+	~PremiumBusinessWallet();
 };
 
